@@ -1,0 +1,10 @@
+[build]
+  command = "node _cabinet/build.mjs && node _cabinet/netlify-build.mjs"
+  publish = "_cabinet/netlify-public"
+  functions = "_cabinet/netlify-functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  node_bundler = "esbuild"

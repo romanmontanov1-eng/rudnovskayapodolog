@@ -1,0 +1,8 @@
+.test-deps/
+test-results.txt
+.env
+.env.*
+!.env.example
+node_modules/
+_cabinet/netlify-public/
+.netlify/

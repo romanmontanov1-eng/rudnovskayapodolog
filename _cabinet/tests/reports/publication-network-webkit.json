@@ -1,0 +1,23 @@
+[
+  {
+    "case": "native fetch",
+    "commits": 1,
+    "pairComplete": true
+  },
+  {
+    "case": "failed fetch recovered by XHR",
+    "commits": 1,
+    "pairComplete": true
+  },
+  {
+    "case": "lost response recovered without duplicate",
+    "commits": 1,
+    "pairComplete": true
+  },
+  {
+    "case": "both transports fail, then retry same draft",
+    "firstCommits": 0,
+    "retryCommits": 1,
+    "sameOperation": true
+  }
+]
