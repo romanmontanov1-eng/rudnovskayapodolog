@@ -1,0 +1,27 @@
+[
+  {
+    "case": "cancel then delete visible work",
+    "commits": 1,
+    "otherWorksPreserved": true
+  },
+  {
+    "case": "delete hidden work",
+    "commits": 1,
+    "otherWorksPreserved": true
+  },
+  {
+    "case": "lost delete response replays once",
+    "commits": 1,
+    "otherWorksPreserved": true
+  },
+  {
+    "case": "delete local draft offline",
+    "commits": 0,
+    "removedFromDevice": true
+  },
+  {
+    "case": "failed deletion survives reload and retries",
+    "commits": 1,
+    "operationPreserved": true
+  }
+]

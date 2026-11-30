@@ -1,4 +1,5 @@
 [build]
+  ignore = "node ./_cabinet/ignore-build.cjs"
   command = "node _cabinet/build.mjs && node _cabinet/netlify-build.mjs"
   publish = "_cabinet/netlify-public"
   functions = "_cabinet/netlify-functions"
