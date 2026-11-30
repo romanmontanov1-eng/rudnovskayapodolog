@@ -79,7 +79,7 @@ async function submit(visible){
  stage='multipart';const payload=publicationBody(snapshot,visible);trace('ok');
  stage='request-build';new Request(new URL('/api/works',window.location.href),{method:'POST',headers:payload.headers,body:payload.body,credentials:'same-origin',cache:'no-store'});trace('ok');
  stage='draft-save';record.requestState=snapshot.requestState='prepared';if(!await persist({quiet:true,recordSnapshot:snapshot}))throw publicationError('PUBLICATION_STORAGE','Не удалось сохранить черновик перед отправкой. Проверьте место и разрешение на хранение данных.');trace('ok');
- stage='dispatch';say('Отправляю пару…');const result=await api('/api/works',{method:'POST',...payload,onDispatch:()=>{dispatched=true;record.requestState='sending';trace('attempted')},onResponse:status=>{responseReceived=true;stage='response';trace('received',{status})}});
+ stage='dispatch';say('Отправляю фото и сохраняю работу… Не закрывайте страницу. На медленном соединении это может занять до двух минут.');const result=await api('/api/works',{method:'POST',...payload,onDispatch:()=>{dispatched=true;record.requestState='sending';trace('attempted')},onResponse:status=>{responseReceived=true;stage='response';trace('received',{status})}});
  saved=true;record.requestState='confirmed';trace('confirmed');current={...result.work};stage='cleanup';await tx('readwrite',s=>s.delete(record.id));lock(false);await home();say(result.message);await checkSite();
  }catch(e){
  if(saved){say('Работа сохранена в репозитории. Не удалось обновить список или убрать локальный черновик. Откройте список снова.');trace('cleanup-failed');}
