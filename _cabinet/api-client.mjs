@@ -1,10 +1,12 @@
 export class ApiError extends Error {
  constructor(message,{path,status=0,code='NETWORK',requestId=null,unknown=false,stage=null,requestDispatched=false,responseReceived=false}={}){super(message);Object.assign(this,{path,status,code,requestId,unknown,stage,requestDispatched,responseReceived})}
 }
-export async function requestJSON(path,options={}, {fetcher=(...args)=>globalThis.fetch(...args),timeoutMs=30000}={}) {
+export async function requestJSON(path,options={}, {fetcher=(...args)=>globalThis.fetch(...args),timeoutMs}={}) {
  const mutation=path==='/api/works'&&options.method==='POST';
  const {onDispatch,onResponse,...requestOptions}=options;
- const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ // Publication includes the photo upload and the atomic GitHub commit.
+ const deadline=timeoutMs??(mutation?120000:30000);
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),deadline);
  let response,text,invoked=false;
  try {
   onDispatch?.();invoked=true;
@@ -13,7 +15,8 @@ export async function requestJSON(path,options={}, {fetcher=(...args)=>globalThi
   text=await response.text();
  } catch {
   if(!invoked)throw new ApiError('Не удалось подготовить отправку запроса.',{path,code:'REQUEST_SETUP',stage:'request-setup',requestDispatched:false,responseReceived:false,unknown:false});
-  throw new ApiError(controller.signal.aborted?'Сервер не ответил вовремя. Проверьте соединение и повторите действие.':`Не удалось связаться с сервером (${path}, NETWORK). Проверьте интернет и повторите действие.`,{path,status:response?.status||0,code:controller.signal.aborted?'TIMEOUT':'NETWORK',unknown:mutation,stage:response?'response-read':'dispatch',requestDispatched:true,responseReceived:Boolean(response)});
+  const timeoutMessage=mutation?'Не удалось получить подтверждение за '+Math.round(deadline/1000)+' секунд. Отправка фото или сохранение заняли слишком много времени.':'Сервер не ответил вовремя. Проверьте соединение и повторите действие.';
+  throw new ApiError(controller.signal.aborted?timeoutMessage:`Не удалось связаться с сервером (${path}, NETWORK). Проверьте интернет и повторите действие.`,{path,status:response?.status||0,code:controller.signal.aborted?'TIMEOUT':'NETWORK',unknown:mutation,stage:response?'response-read':'dispatch',requestDispatched:true,responseReceived:Boolean(response)});
  } finally {clearTimeout(timer)}
  const meta={path,stage:'response',requestDispatched:true,responseReceived:true,status:response.status,requestId:response.headers.get('X-Request-ID')||response.headers.get('CF-Ray'),unknown:mutation&&response.status>=500};
  const type=response.headers.get('Content-Type')||'';
