@@ -66,13 +66,17 @@
       "title": "акк",
       "before": "assets/images/pairs/d7a54b08-c81b-4d92-b21c-32c8ebcc0ff5/0dd71e471566ced751cedb84462467a188219154f822bacc23e5d4709cb959cc.jpg",
       "after": "assets/images/pairs/d7a54b08-c81b-4d92-b21c-32c8ebcc0ff5/1bf86a3a7d58db6bac3f267294f2fa232e734f0540a5817b1a9c8b0807e22b25.jpg",
-      "visible": true,
-      "revision": 1,
+      "visible": false,
+      "revision": 2,
       "createdAt": "2026-11-30T15:08:11.842Z",
       "operations": [
         {
           "id": "711a30c1-cb5f-4339-9aed-4c72a52cb640",
           "hash": "6c2c97eefc7b013cd2387b5b0209c7e7dfcf1fa5e60c7adca1aee837d4ca954c"
+        },
+        {
+          "id": "51048e23-15f6-484d-aba2-f5899ace92c5",
+          "hash": "74c1bfa4c441fb2c51d88c94870466b2366cb3d67340262707d7c78b400af7c8"
         }
       ]
     }
