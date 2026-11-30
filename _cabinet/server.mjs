@@ -44,12 +44,12 @@ export class GitRepository{
  const report=detail=>{try{this.logger({...context,durationMs:Date.now()-started,...detail})}catch{}};
  const raw=this.env.GITHUB_TOKEN;const token=typeof raw==='string'?raw.trim():'';
  if(!token||!/^[\x21-\x7e]+$/.test(token)||/["'`]/.test(token)){
- report({githubStatus:null,reason:'invalid_token_header'});throw new HttpError(503,'GITHUB_TOKEN должен содержать только токен GitHub без кавычек, пробелов и переводов строк. Проверьте секрет в Cloudflare.','GITHUB_TOKEN_FORMAT');
+ report({githubStatus:null,reason:'invalid_token_header'});throw new HttpError(503,'GITHUB_TOKEN должен содержать только токен GitHub без кавычек, пробелов и переводов строк. Проверьте секрет в настройках хостинга.','GITHUB_TOKEN_FORMAT');
  }
  let r;try{r=await this.fetcher(this.root+path,{method,redirect:'manual',headers:{Authorization:`Bearer ${token}`,'User-Agent':'olga-works','Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)})}catch(error){report({githubStatus:null,...githubFailure(error)});throw new HttpError(502,'Не удалось связаться с GitHub. Повторите позже.','GITHUB_NETWORK')}
  const id=r.headers.get('x-github-request-id');const remaining=r.headers.get('x-ratelimit-remaining');
  const upstream={githubStatus:r.status,...(id&&/^[A-Za-z0-9:-]{1,128}$/.test(id)?{githubRequestId:id}:{}),...(remaining&&/^\d{1,9}$/.test(remaining)?{rateLimitRemaining:Number(remaining)}:{})};
- if(!r.ok){report({...upstream,reason:'http_error'});if(r.status===401)throw new HttpError(502,'Вход выполнен, но токен GitHub недействителен. Владелец должен обновить GITHUB_TOKEN в Cloudflare.','GITHUB_AUTH');if(r.status===403||r.status===429)throw new HttpError(502,'GitHub отклонил доступ или ограничил запросы. Владелец должен проверить права токена и лимиты GitHub.','GITHUB_ACCESS');throw new HttpError([409,422].includes(r.status)?409:502,r.status===404?'Не найдены данные сайта. Проверьте репозиторий, ветку и доступ токена.':'Не удалось сохранить в GitHub. Обновите список и повторите.','GITHUB_HTTP')}
+ if(!r.ok){report({...upstream,reason:'http_error'});if(r.status===401)throw new HttpError(502,'Вход выполнен, но токен GitHub недействителен. Владелец должен обновить GITHUB_TOKEN в настройках хостинга.','GITHUB_AUTH');if(r.status===403||r.status===429)throw new HttpError(502,'GitHub отклонил доступ или ограничил запросы. Владелец должен проверить права токена и лимиты GitHub.','GITHUB_ACCESS');throw new HttpError([409,422].includes(r.status)?409:502,r.status===404?'Не найдены данные сайта. Проверьте репозиторий, ветку и доступ токена.':'Не удалось сохранить в GitHub. Обновите список и повторите.','GITHUB_HTTP')}
  try{const data=await r.json();report({...upstream,reason:'ok'});return data}catch(error){report({...upstream,reason:'invalid_response',...{exceptionName:githubFailure(error).exceptionName}});throw new HttpError(502,'GitHub вернул некорректный ответ. Повторите позже.','GITHUB_RESPONSE')}
  }
 
@@ -76,7 +76,7 @@ export async function saveWork(repo,input){
  try{return {work,commit:await repo.commit(state,files)}}catch(e){if(e.status!==409||attempt===2)throw e}
  }
 }
-export function createServer(assets,{repository=(env,context)=>new GitRepository(env,undefined,context),fetcher=fetch}={}){return {async fetch(req,env){const requestId=crypto.randomUUID();try{
+export function createServer(assets,{repository=(env,context)=>new GitRepository(env,undefined,context),fetcher=fetch,publicationLogger=entry=>console.info(JSON.stringify(entry))}={}){return {async fetch(req,env){const requestId=crypto.randomUUID();try{
  const url=new URL(req.url),path=url.pathname;
  const security={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com https://romanmontanov1-eng.github.io; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
  if(/^\/icon-(180|192|512)\.png$/.test(path)&&assets.icons){const size=path.match(/(180|192|512)/)[1];return new Response(unbase64(assets.icons[size]),{headers:{...security,'Content-Type':'image/png'}});}
@@ -85,9 +85,9 @@ export function createServer(assets,{repository=(env,context)=>new GitRepository
 
  if(!['GET','HEAD'].includes(req.method)&&req.headers.get('Origin')!==url.origin)throw new HttpError(403,'Запрос отклонён: откройте приложение по его основному HTTPS-адресу.','ORIGIN_MISMATCH');
  if(path==='/api/login'&&req.method==='POST'){
- if(!env.ADMIN_PASSWORD)throw new HttpError(503,'Пароль кабинета не настроен. Владелец должен задать ADMIN_PASSWORD в Cloudflare.','ADMIN_NOT_CONFIGURED');
+ if(!env.ADMIN_PASSWORD)throw new HttpError(503,'Пароль кабинета не настроен. Владелец должен задать ADMIN_PASSWORD в настройках хостинга.','ADMIN_NOT_CONFIGURED');
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))throw new HttpError(415,'Нужен запрос JSON в UTF-8.','CONTENT_TYPE');
- if(!env.LOGIN_LIMITER||typeof env.LOGIN_LIMITER.limit!=='function')throw new HttpError(503,'Защита входа не настроена. Владелец должен проверить LOGIN_LIMITER в Cloudflare.','LOGIN_LIMITER_UNAVAILABLE');
+ if(!env.LOGIN_LIMITER||typeof env.LOGIN_LIMITER.limit!=='function')throw new HttpError(503,'Защита входа не настроена. Владелец должен проверить LOGIN_LIMITER в настройках хостинга.','LOGIN_LIMITER_UNAVAILABLE');
  let allowed;try{allowed=await env.LOGIN_LIMITER.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})}catch{throw new HttpError(503,'Защита входа временно недоступна. Повторите позже.','LOGIN_LIMITER_UNAVAILABLE')}
  if(!allowed||typeof allowed.success!=='boolean')throw new HttpError(503,'Защита входа временно недоступна.','LOGIN_LIMITER_UNAVAILABLE');
  if(!allowed.success)return json({error:'Слишком много попыток. Попробуйте через минуту.',code:'LOGIN_RATE_LIMITED',requestId},429,{'Retry-After':'60','X-Request-ID':requestId});
@@ -101,12 +101,38 @@ export function createServer(assets,{repository=(env,context)=>new GitRepository
  if(!env.ADMIN_PASSWORD)throw new HttpError(503,'Пароль кабинета не настроен.','ADMIN_NOT_CONFIGURED');
  if(!await session(req,env))throw new HttpError(401,'Войдите в кабинет.','SESSION_REQUIRED');
  if(path==='/api/session'&&req.method==='GET')return json({authenticated:true},200,{'X-Request-ID':requestId});
- if(!env.GITHUB_TOKEN)throw new HttpError(503,'Вход выполнен, но доступ к GitHub не настроен. Владелец должен задать GITHUB_TOKEN в Cloudflare.','GITHUB_NOT_CONFIGURED');
- if(path==='/api/works'&&req.method==='GET'){const s=await repository(env,{requestId}).read();return json({works:s.catalog.works.map(({operations,...w})=>w),imageBase:`https://raw.githubusercontent.com/${env.GITHUB_REPOSITORY||'romanmontanov1-eng/rudnovskayapodolog'}/${s.head}/`},200,{'X-Request-ID':requestId})}
+ if(!env.GITHUB_TOKEN)throw new HttpError(503,'Вход выполнен, но доступ к GitHub не настроен. Владелец должен задать GITHUB_TOKEN в настройках хостинга.','GITHUB_NOT_CONFIGURED');
+ if(path.startsWith('/api/images/')&&req.method==='GET'&&env.IMAGE_PROXY==='same-origin'){
+ const match=path.match(/^\/api\/images\/([a-f0-9]{40})\/(assets\/images\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp|svg))$/);
+ if(!match)throw new HttpError(404,'Фото не найдено.');
+ const repo=env.GITHUB_REPOSITORY||'romanmontanov1-eng/rudnovskayapodolog';
+ if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo))throw new HttpError(503,'Некорректная настройка репозитория.');
+ const image=await fetcher(`https://raw.githubusercontent.com/${repo}/${match[1]}/${match[2]}`,{redirect:'error',signal:AbortSignal.timeout(20000)});
+ if(!image.ok)throw new HttpError(image.status===404?404:502,'Не удалось загрузить фото.');
+ const size=Number(image.headers.get('Content-Length'));
+ if(size>2000000)throw new HttpError(413,'Слишком большое фото.');
+ const reader=image.body?.getReader();const chunks=[];let length=0;
+ if(reader)for(;;){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>2000000){await reader.cancel();throw new HttpError(413,'Слишком большое фото.')}chunks.push(value)}
+ const extension=match[2].split('.').at(-1);const type={svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[extension];
+ return new Response(new Blob(chunks),{headers:{...security,'Content-Type':type,'Content-Security-Policy':"default-src 'none'; sandbox",'Cache-Control':'private, max-age=3600'}});
+ }
+ if(path==='/api/works'&&req.method==='GET'){const s=await repository(env,{requestId}).read();return json({works:s.catalog.works.map(({operations,...w})=>w),imageBase:env.IMAGE_PROXY==='same-origin'?`/api/images/${s.head}/`:`https://raw.githubusercontent.com/${env.GITHUB_REPOSITORY||'romanmontanov1-eng/rudnovskayapodolog'}/${s.head}/`},200,{'X-Request-ID':requestId})}
  if(path==='/api/works'&&req.method==='POST'){
+ const started=Date.now();
+ const suppliedAttempt=req.headers.get('X-Upload-Attempt');
+ const attemptId=/^[a-f0-9-]{36}$/.test(suppliedAttempt||'')?suppliedAttempt:undefined;
+ const trace=(stage,detail={})=>{try{publicationLogger({event:'publication_request',requestId,...(attemptId?{attemptId}:{}),stage,durationMs:Date.now()-started,...detail})}catch{}};
+ trace('received');
+ try{
  if(Number(req.headers.get('Content-Length'))>3000000)return json({error:'Слишком большой запрос.'},413);
  const reader=req.body?.getReader();if(!reader)throw new HttpError(400,'Пустой запрос.');let length=0;const chunks=[];for(;;){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>3000000){await reader.cancel();throw new HttpError(413,'Слишком большой запрос.')}chunks.push(value)}const form=await new Response(new Blob(chunks),{headers:{'Content-Type':req.headers.get('Content-Type')||''}}).formData();const input={id:form.get('id'),operation:form.get('operation'),revision:Number(form.get('revision')),title:form.get('title'),visible:form.get('visible')==='true',before:form.get('before'),after:form.get('after'),beforeRef:form.get('beforeRef'),afterRef:form.get('afterRef')};
- const result=await saveWork(repository(env,{requestId}),input);const {operations,...work}=result.work;return json({...result,work,message:'Сохранено в репозитории. Ожидается обновление сайта.'})}
+ trace('body-read',{bytes:length});
+ const result=await saveWork(repository(env,{requestId}),input);
+ trace('committed',{replayed:result.replayed===true});
+ const {operations,...work}=result.work;
+ return json({...result,work,message:'Сохранено в репозитории. Ожидается обновление сайта.'},200,{'X-Request-ID':requestId});
+ }catch(error){trace('failed',{status:error instanceof HttpError?error.status:502});throw error}
+ }
  if(path==='/api/site-status'&&req.method==='GET'){
  if((env.GALLERY_BRANCH||'main')!=='main')return json({state:'staging',message:'Сохранено в тестовой ветке. Действующий сайт не изменён.'});
  const s=await repository(env,{requestId}).read();const r=await fetcher('https://romanmontanov1-eng.github.io/rudnovskayapodolog/works.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error();const html=await r.text();const matches=s.catalog.works.every(w=>w.visible?html.includes(`data-work-id="${w.id}" data-revision="${w.revision}"`):!html.includes(`data-work-id="${w.id}"`));return json({state:matches?'live':'pending',message:matches?'Изменения уже появились на сайте.':'Сохранено. Сайт ещё обновляется.'})}

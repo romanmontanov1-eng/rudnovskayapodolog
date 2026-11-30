@@ -1,0 +1,8 @@
+**
+!_cabinet/
+!_cabinet/**
+_cabinet/tests/
+_cabinet/dev.mjs
+_cabinet/*.md
+_cabinet/.env*
+_cabinet/wrangler.toml
