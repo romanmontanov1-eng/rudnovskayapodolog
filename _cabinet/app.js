@@ -29,11 +29,17 @@ async function api(path,options){try{return await requestJSON(path,options)}catc
 async function openSession(){try{await api('/api/session');await home()}catch(e){if(e.status===401||e.code==='ADMIN_NOT_CONFIGURED')show('login');else show('home');if(e.status!==401)say(e.message)}}
 
 function show(section){for(const id of ['login','home','editor'])$('#'+id).hidden=id!==section;window.scrollTo(0,0)}
-function lock(value){busy=value;document.querySelectorAll('#editor button,#editor input').forEach(el=>el.disabled=value)}
+function lock(value){busy=value;document.querySelectorAll('#editor button,#editor input').forEach(el=>el.disabled=value);if(!value)deletionControls()}
+function deletionControls(){
+ if(!current)return;
+ const saved=current.revision>0||remote.some(w=>w.id===current.id);
+ $('#delete-work').textContent=current.deletion?'Повторить удаление':saved?'Удалить работу':'Удалить черновик';
+ if(current.deletion)document.querySelectorAll('#work-form input,#save,#draft,#swap,#hide').forEach(el=>el.disabled=true);
+}
 function changed(){current.operation=null;current.updated=Date.now();const record=current,action=editorAction;persist({quiet:true}).then(saved=>{if(!saved&&current===record&&!busy&&action===editorAction)say(lastStorageError)})}
 function previews(){release();for(const side of ['before','after']){const frame=$('#'+side);frame.replaceChildren(current[side]?photo(current[side],side==='before'?'Фото до':'Фото после'):document.createTextNode('Выберите фото'));frame.nextElementSibling.querySelector('span').textContent=current[side]?'Заменить фото':'Выбрать фото'}}
-function edit(record){current=structuredClone(record);current.revision??=0;current.visible??=true;show('editor');$('#title').value=current.title;$('#heading').textContent=current.revision?'Редактировать работу':'Новая работа';$('#save').textContent=current.revision&&current.visible?'Сохранить изменения':'Опубликовать';$('#hide').hidden=!current.revision||!current.visible;document.querySelectorAll('[type=file]').forEach(i=>i.value='');previews();say(current.requestState==='sending'||current.requestState==='unknown'||current.requestState==='unconfirmed'?'Предыдущая отправка не подтверждена. Подключитесь к интернету и повторите действие — дубль не создастся.':'')}
-async function home(){if(busy)return;release();const data=await api('/api/works');remote=data.works;imageBase=data.imageBase;const local=await drafts(),records=[...local,...remote.filter(w=>!local.some(d=>d.id===w.id))].sort((a,b)=>(b.createdAt||'9999').localeCompare(a.createdAt||'9999'));const list=$('#list');list.replaceChildren();if(!records.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Добавьте первую пару «до и после».';list.append(empty)}for(const r of records){const a=document.createElement('article'),pair=document.createElement('div');pair.className='pair';['before','after'].forEach((side,i)=>{const p=document.createElement('div');p.className='photo';const strong=document.createElement('strong');strong.textContent=i?'После':'До';const f=document.createElement('div');f.className='frame';f.append(r[side]?photo(r[side],strong.textContent):document.createTextNode('Нет фото'));p.append(strong,f);pair.append(p)});const h=document.createElement('h2');h.textContent=r.title||'Без названия';const note=document.createElement('small');note.className='muted';note.textContent=local.some(d=>d.id===r.id)?(r.requestState==='sending'||r.requestState==='unknown'||r.requestState==='unconfirmed'?'Отправка не подтверждена · откройте и повторите':'Черновик на устройстве'):r.visible?'Включена для показа':'Снята с показа';const b=document.createElement('button');b.textContent='Открыть работу';b.onclick=()=>edit(r);a.append(pair,h,note,b);if(local.some(d=>d.id===r.id)&&remote.some(w=>w.id===r.id)){const reset=document.createElement('button');reset.textContent='Открыть сохранённую версию';reset.onclick=async()=>{if(confirm('Убрать локальные правки этой работы и открыть сохранённую версию?')){await tx('readwrite',s=>s.delete(r.id));edit(remote.find(w=>w.id===r.id))}};a.append(reset)}list.append(a)}current=null;show('home')}
+function edit(record){current=structuredClone(record);current.revision??=0;current.visible??=true;show('editor');$('#title').value=current.title;$('#heading').textContent=current.revision?'Редактировать работу':'Новая работа';$('#save').textContent=current.revision&&current.visible?'Сохранить изменения':'Опубликовать';$('#hide').hidden=!current.revision||!current.visible;document.querySelectorAll('[type=file]').forEach(i=>i.value='');previews();lock(false);say(current.deletion?'Удаление не подтверждено. Нажмите «Повторить удаление».':current.requestState==='sending'||current.requestState==='unknown'||current.requestState==='unconfirmed'?'Предыдущая отправка не подтверждена. Подключитесь к интернету и повторите действие — дубль не создастся.':'')}
+async function home(){if(busy)return;release();const data=await api('/api/works');remote=data.works;imageBase=data.imageBase;const stored=await drafts();for(const d of stored)if(data.deletedIds?.includes(d.id)){await draftSaves.get(d.id);await tx('readwrite',s=>s.delete(d.id));draftSaves.delete(d.id)}const local=stored.filter(d=>!data.deletedIds?.includes(d.id)),records=[...local,...remote.filter(w=>!local.some(d=>d.id===w.id))].sort((a,b)=>(b.createdAt||'9999').localeCompare(a.createdAt||'9999'));const list=$('#list');list.replaceChildren();if(!records.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Добавьте первую пару «до и после».';list.append(empty)}for(const r of records){const a=document.createElement('article'),pair=document.createElement('div');pair.className='pair';['before','after'].forEach((side,i)=>{const p=document.createElement('div');p.className='photo';const strong=document.createElement('strong');strong.textContent=i?'После':'До';const f=document.createElement('div');f.className='frame';f.append(r[side]?photo(r[side],strong.textContent):document.createTextNode('Нет фото'));p.append(strong,f);pair.append(p)});const h=document.createElement('h2');h.textContent=r.title||'Без названия';const note=document.createElement('small');note.className='muted';note.textContent=r.deletion?'Удаление не подтверждено · откройте и повторите':local.some(d=>d.id===r.id)?(r.requestState==='sending'||r.requestState==='unknown'||r.requestState==='unconfirmed'?'Отправка не подтверждена · откройте и повторите':'Черновик на устройстве'):r.visible?'Включена для показа':'Снята с показа';const b=document.createElement('button');b.textContent='Открыть работу';b.onclick=()=>edit(r);a.dataset.workId=r.id;a.append(pair,h,note,b);if(local.some(d=>d.id===r.id)&&remote.some(w=>w.id===r.id)){const reset=document.createElement('button');reset.textContent='Открыть сохранённую версию';reset.onclick=async()=>{if(confirm('Убрать локальные правки этой работы и открыть сохранённую версию?')){await tx('readwrite',s=>s.delete(r.id));edit(remote.find(w=>w.id===r.id))}};a.append(reset)}list.append(a)}current=null;show('home')}
 $('#login-form').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;say('Проверяю пароль…');try{await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#password').value})});$('#password').value='';say('Вход выполнен. Загружаю работы…');show('home');try{await home();say('')}catch(e){say(e.status===401?'Сессия не сохранилась. Разрешите cookies для этого сайта и войдите снова.':'Вход выполнен, но работы не загрузились. '+e.message)}}catch(e){say(e.message)}finally{button.disabled=false}};
 $('#password').addEventListener('invalid',()=>say('Введите пароль в поле перед входом.'));
 $('#login-form').querySelector('button').disabled=false;
@@ -71,6 +77,7 @@ function publicationBody(snapshot,visible){
 }
 async function submit(visible){
  if(busy||!current)return;editorAction++;const record=current;let stage='validate',dispatched=false,responseReceived=false,saved=false;lock(true);
+ if(record.deletion){lock(false);say('Сначала подтвердите удаление кнопкой «Повторить удаление».');return}
  const trace=(outcome,extra={})=>publicationTrace(stage,outcome,{dispatched,responseReceived,...extra});
  try{
  record.title=$('#title').value;if(!navigator.onLine)throw publicationError('PUBLICATION_OFFLINE','Нет интернета. Подключитесь и повторите публикацию.');
@@ -95,6 +102,36 @@ async function submit(visible){
 }
 
 $('#work-form').onsubmit=e=>{e.preventDefault();submit(true)};$('#hide').onclick=()=>{if(confirm('Снять работу с показа? Фото могут остаться в истории публичного репозитория.')){if(current.pendingVisible!==false)current.operation=null;submit(false)}};
+async function removeCurrent(){
+ if(busy||!current)return;
+ const record=current,saved=remote.find(w=>w.id===record.id),revision=record.deletion?.revision||saved?.revision||record.revision;
+ if(!revision&&['sending','unknown','unconfirmed'].includes(record.requestState)){say('Публикация ещё не подтверждена. Вернитесь к списку и проверьте работу перед удалением.');return}
+ const question=revision?'Удалить работу «'+(saved?.title||record.title||'Без названия')+'» из кабинета и с сайта? Локальные правки этой работы тоже будут удалены. Фото могут остаться в истории GitHub.':'Удалить этот черновик с устройства? Восстановить его не получится.';
+ if(!confirm(question))return;
+ editorAction++;lock(true);let confirmed=false;
+ try{
+  await draftSaves.get(record.id);
+  if(revision){
+   if(!navigator.onLine)throw Error('Для удаления работы с сайта нужен интернет.');
+   record.deletion??={id:record.id,revision,operation:crypto.randomUUID()};
+   if(!await persist({quiet:true}))throw Error('Не удалось сохранить операцию удаления. Проверьте хранилище браузера.');
+   say('Удаляю работу… Не закрывайте страницу.');
+   const result=await api('/api/works/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record.deletion)});
+   if(result.id!==record.id||result.deleted!==true)throw Object.assign(Error('Сервер не подтвердил удаление.'),{unknown:true});
+   confirmed=true;
+  }
+  await tx('readwrite',s=>s.delete(record.id));confirmed=true;
+  draftSaves.delete(record.id);remote=remote.filter(w=>w.id!==record.id);current=null;release();lock(false);show('home');
+  Array.from($('#list').children).find(el=>el.dataset.workId===record.id)?.remove();
+  if(navigator.onLine)await home();
+  say(revision?'Работа удалена из кабинета. Ожидается обновление сайта.':'Черновик удалён с устройства.');
+  if(revision)await checkSite();
+ }catch(error){
+  if(confirmed)say('Удаление подтверждено. Не удалось обновить список или убрать локальный черновик. Обновите страницу.');
+  else{if(error.status===409)delete record.deletion;await persist({quiet:true});say(error.message+(error.unknown?' Удаление не подтверждено. Повторите удаление — операция сохранена.':' Работа не удалена.'))}
+ }finally{lock(false)}
+}
+$('#delete-work').onclick=removeCurrent;
 async function checkSite(){try{const d=await api('/api/site-status');$('#site-status').textContent=d.message}catch(e){$('#site-status').textContent='Не удалось проверить сайт. Сохранённые изменения не потеряны.'}}$('#check-site').onclick=checkSite;
 say('');openSession();
 

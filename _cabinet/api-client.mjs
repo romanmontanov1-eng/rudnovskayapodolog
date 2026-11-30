@@ -26,7 +26,7 @@ function xhrRequest(path,options,timeoutMs,xhrFactory){
  });
 }
 export async function requestJSON(path,options={}, {fetcher=(...args)=>globalThis.fetch(...args),timeoutMs,xhrFactory=typeof globalThis.XMLHttpRequest==='function'?()=>new globalThis.XMLHttpRequest():null}={}) {
- const mutation=path==='/api/works'&&options.method==='POST';
+ const mutation=['/api/works','/api/works/delete'].includes(path)&&options.method==='POST';
  const {onDispatch,onResponse,onTransport,...requestOptions}=options;
  // Publication includes the photo upload and the atomic GitHub commit.
  const deadline=timeoutMs??(mutation?120000:30000);
@@ -57,7 +57,7 @@ export async function requestJSON(path,options={}, {fetcher=(...args)=>globalThi
   }
   if(!recovered){
    const timedOut=controller.signal.aborted||error?.code==='XHR_TIMEOUT';
-   const timeoutMessage=mutation?'Не удалось получить подтверждение за '+Math.round(deadline/1000)+' секунд. Отправка фото или сохранение заняли слишком много времени.':'Сервер не ответил вовремя. Проверьте соединение и повторите действие.';
+   const timeoutMessage=mutation?(path==='/api/works/delete'?'Не удалось получить подтверждение удаления за '+Math.round(deadline/1000)+' секунд.':'Не удалось получить подтверждение за '+Math.round(deadline/1000)+' секунд. Отправка фото или сохранение заняли слишком много времени.'):'Сервер не ответил вовремя. Проверьте соединение и повторите действие.';
    const diagnostic=attemptId?' Код проверки: '+attemptId+'.':'';
    throw new ApiError((timedOut?timeoutMessage:`Передача запроса прервалась (${path}, NETWORK).`)+diagnostic,{path,status:response?.status||0,code:timedOut?'TIMEOUT':'NETWORK',unknown:mutation,stage:response?'response-read':'dispatch',requestDispatched:true,responseReceived:Boolean(response),attemptId,transport});
   }
