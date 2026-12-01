@@ -2,16 +2,6 @@
   "version": 1,
   "works": [
     {
-      "id": "case-1",
-      "title": "Уход за стопами и ногтями",
-      "before": "assets/images/works/case-1-before.svg",
-      "after": "assets/images/works/case-1-after.svg",
-      "visible": true,
-      "createdAt": "2026-10-15T12:00:06Z",
-      "revision": 1,
-      "operations": []
-    },
-    {
       "id": "case-2",
       "title": "Работа с ногтевой пластиной",
       "before": "assets/images/works/case-2-before.svg",
@@ -103,6 +93,21 @@
         {
           "id": "e25fd761-5702-4c62-b15e-fd3886b7549c",
           "hash": "71eed8b43684043421149b343e799f9236bd123dd0bcd851bb18bf1e073901c1"
+        }
+      ]
+    },
+    {
+      "id": "case-1",
+      "title": "Уход за стопами и ногтями",
+      "before": "assets/images/works/case-1-before.svg",
+      "after": "assets/images/works/case-1-after.svg",
+      "visible": false,
+      "revision": 2,
+      "createdAt": "2026-10-15T12:00:06Z",
+      "operations": [
+        {
+          "id": "618413b1-1980-4dce-acfb-40f915dade8d",
+          "hash": "4cc469ce8b4cd92519c10c5cab6d1f3b333344d5b228d5d2f736dd3770d807e9"
         }
       ]
     }
