@@ -138,6 +138,21 @@
           "hash": "66ff75269c2b9743867a0f2a0a68f7f450ab4554e7571894e1118d55dc65fa96"
         }
       ]
+    },
+    {
+      "id": "2bb92414-2d22-4b34-8608-955d0c1ed317",
+      "title": "Гигиеническая обработка стоп",
+      "before": "assets/images/pairs/2bb92414-2d22-4b34-8608-955d0c1ed317/a0372ee096cabf1806d558a721927c57de2c28f1e6a5b22d76bfde6e36018645.jpg",
+      "after": "assets/images/pairs/2bb92414-2d22-4b34-8608-955d0c1ed317/975e638c7d971af6fbbacc55c69178fd935c7921b16a7a29dd5590fafb3d93a6.jpg",
+      "visible": true,
+      "revision": 1,
+      "createdAt": "2026-12-01T19:08:07.096Z",
+      "operations": [
+        {
+          "id": "62268262-1fc6-4895-a5c2-427588cafdc4",
+          "hash": "a44620f4553f51327e106845fc37a65c5e2e18baee641c93b7df0f1a71e1e3da"
+        }
+      ]
     }
   ],
   "deleted": [
