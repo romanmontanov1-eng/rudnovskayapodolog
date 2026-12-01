@@ -60,6 +60,21 @@
       "createdAt": "2026-10-15T12:00:01Z",
       "revision": 1,
       "operations": []
+    },
+    {
+      "id": "a384cdd2-d573-47b9-976c-776056c61180",
+      "title": "Стопы",
+      "before": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/ea64e765cc212ac9c35f8404a9d7dcbd9d7fb83f3d47632d2d8e3ed5a9b74f0f.jpg",
+      "after": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/37ea28920d25fc1b1e0599f7d77f80c65e87a9b81c1ad6595565d57382a8932a.jpg",
+      "visible": true,
+      "revision": 1,
+      "createdAt": "2026-12-01T16:32:40.071Z",
+      "operations": [
+        {
+          "id": "64844f71-f9f0-4322-9e1a-4ed07b0ed3fa",
+          "hash": "386f8cbc8a26b95064eba4d258ebf1c3b163ef28973bf66a23160f0699cdd97d"
+        }
+      ]
     }
   ],
   "deleted": [
