@@ -12,16 +12,6 @@
       "operations": []
     },
     {
-      "id": "case-3",
-      "title": "Обработка изменённых ногтей",
-      "before": "assets/images/works/case-3-before.svg",
-      "after": "assets/images/works/case-3-after.svg",
-      "visible": true,
-      "createdAt": "2026-10-15T12:00:04Z",
-      "revision": 1,
-      "operations": []
-    },
-    {
       "id": "case-4",
       "title": "Уход за ногтями стопы",
       "before": "assets/images/works/case-4-before.svg",
@@ -127,6 +117,21 @@
         {
           "id": "e5a9043b-c1df-46cb-bc9f-df10bb4dff33",
           "hash": "95a2d172fb21486c3d51aafff1393715239b658c81a0e38a1bec6134bde2ab88"
+        }
+      ]
+    },
+    {
+      "id": "case-3",
+      "title": "Обработка изменённых ногтевых пластин",
+      "before": "assets/images/works/case-3-before.svg",
+      "after": "assets/images/works/case-3-after.svg",
+      "visible": true,
+      "revision": 2,
+      "createdAt": "2026-10-15T12:00:04Z",
+      "operations": [
+        {
+          "id": "2dd1932d-5973-4a98-8b6d-a8bb7fce1c8c",
+          "hash": "63ef570923f5ebefb51e671346b4d9ae15292f38e65670d7551eac7dd8462357"
         }
       ]
     }
