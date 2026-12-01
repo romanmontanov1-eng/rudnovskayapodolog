@@ -87,21 +87,6 @@
       ]
     },
     {
-      "id": "1bbad92e-06d9-4e23-a69b-3dd865199ddc",
-      "title": "Гигиеническая обработка ногтевой пластины",
-      "before": "assets/images/pairs/1bbad92e-06d9-4e23-a69b-3dd865199ddc/bd3b34114298496dd47452b3e8b77bd879a137336d77c535ec98d32ae7c854aa.jpg",
-      "after": "assets/images/pairs/1bbad92e-06d9-4e23-a69b-3dd865199ddc/6412b679614ebb577e1bb33102dcdfcfb417eeafff1e0ed89fd4f2de313434a5.jpg",
-      "visible": true,
-      "revision": 1,
-      "createdAt": "2026-12-01T19:02:38.767Z",
-      "operations": [
-        {
-          "id": "4577917d-8ff8-491d-8820-d117515140c0",
-          "hash": "f643e9a394202cb580f0d6f754eebdf97e6aff4752f54f9c93e3e601137c93a3"
-        }
-      ]
-    },
-    {
       "id": "case-1",
       "title": "Гигиеническая обработка ногтевых пластин",
       "before": "assets/images/works/case-1-before.svg",
@@ -132,6 +117,25 @@
         {
           "id": "2dd1932d-5973-4a98-8b6d-a8bb7fce1c8c",
           "hash": "63ef570923f5ebefb51e671346b4d9ae15292f38e65670d7551eac7dd8462357"
+        }
+      ]
+    },
+    {
+      "id": "1bbad92e-06d9-4e23-a69b-3dd865199ddc",
+      "title": "Работа с изменениями ногтевых пластин",
+      "before": "assets/images/pairs/1bbad92e-06d9-4e23-a69b-3dd865199ddc/bd3b34114298496dd47452b3e8b77bd879a137336d77c535ec98d32ae7c854aa.jpg",
+      "after": "assets/images/pairs/1bbad92e-06d9-4e23-a69b-3dd865199ddc/6412b679614ebb577e1bb33102dcdfcfb417eeafff1e0ed89fd4f2de313434a5.jpg",
+      "visible": true,
+      "revision": 2,
+      "createdAt": "2026-12-01T19:02:38.767Z",
+      "operations": [
+        {
+          "id": "4577917d-8ff8-491d-8820-d117515140c0",
+          "hash": "f643e9a394202cb580f0d6f754eebdf97e6aff4752f54f9c93e3e601137c93a3"
+        },
+        {
+          "id": "b0d58e4f-6b45-40aa-b2c0-e32e235ff8c9",
+          "hash": "66ff75269c2b9743867a0f2a0a68f7f450ab4554e7571894e1118d55dc65fa96"
         }
       ]
     }
