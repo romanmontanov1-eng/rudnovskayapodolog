@@ -110,6 +110,21 @@
           "hash": "4cc469ce8b4cd92519c10c5cab6d1f3b333344d5b228d5d2f736dd3770d807e9"
         }
       ]
+    },
+    {
+      "id": "1bbad92e-06d9-4e23-a69b-3dd865199ddc",
+      "title": "Гигиеническая обработка ногтевой пластины",
+      "before": "assets/images/pairs/1bbad92e-06d9-4e23-a69b-3dd865199ddc/bd3b34114298496dd47452b3e8b77bd879a137336d77c535ec98d32ae7c854aa.jpg",
+      "after": "assets/images/pairs/1bbad92e-06d9-4e23-a69b-3dd865199ddc/6412b679614ebb577e1bb33102dcdfcfb417eeafff1e0ed89fd4f2de313434a5.jpg",
+      "visible": true,
+      "revision": 1,
+      "createdAt": "2026-12-01T19:02:38.767Z",
+      "operations": [
+        {
+          "id": "4577917d-8ff8-491d-8820-d117515140c0",
+          "hash": "f643e9a394202cb580f0d6f754eebdf97e6aff4752f54f9c93e3e601137c93a3"
+        }
+      ]
     }
   ],
   "deleted": [
