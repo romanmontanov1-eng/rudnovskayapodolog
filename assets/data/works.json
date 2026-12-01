@@ -90,6 +90,21 @@
           "hash": "7560dd1b8cc3a44da6d46f7a610f46024202fc945cde16ba7cf40f74194f82c4"
         }
       ]
+    },
+    {
+      "id": "816d91d5-cf81-4b05-a2fc-6baa67db42a1",
+      "title": "Коррекция ногтевой пластины",
+      "before": "assets/images/pairs/816d91d5-cf81-4b05-a2fc-6baa67db42a1/8091dcb26eb5caad1423c73620cce7a9a8f8feb89a2c7a637da44f3ac4ce597d.jpg",
+      "after": "assets/images/pairs/816d91d5-cf81-4b05-a2fc-6baa67db42a1/0b918d89e4124c10fae03d24db81f23ffe57f4bc69225aa2ea5e8b677a9e0228.jpg",
+      "visible": true,
+      "revision": 1,
+      "createdAt": "2026-12-01T18:43:32.819Z",
+      "operations": [
+        {
+          "id": "e25fd761-5702-4c62-b15e-fd3886b7549c",
+          "hash": "71eed8b43684043421149b343e799f9236bd123dd0bcd851bb18bf1e073901c1"
+        }
+      ]
     }
   ],
   "deleted": [
