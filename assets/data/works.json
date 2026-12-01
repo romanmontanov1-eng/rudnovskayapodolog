@@ -97,21 +97,6 @@
       ]
     },
     {
-      "id": "case-1",
-      "title": "Уход за стопами и ногтями",
-      "before": "assets/images/works/case-1-before.svg",
-      "after": "assets/images/works/case-1-after.svg",
-      "visible": false,
-      "revision": 2,
-      "createdAt": "2026-10-15T12:00:06Z",
-      "operations": [
-        {
-          "id": "618413b1-1980-4dce-acfb-40f915dade8d",
-          "hash": "4cc469ce8b4cd92519c10c5cab6d1f3b333344d5b228d5d2f736dd3770d807e9"
-        }
-      ]
-    },
-    {
       "id": "1bbad92e-06d9-4e23-a69b-3dd865199ddc",
       "title": "Гигиеническая обработка ногтевой пластины",
       "before": "assets/images/pairs/1bbad92e-06d9-4e23-a69b-3dd865199ddc/bd3b34114298496dd47452b3e8b77bd879a137336d77c535ec98d32ae7c854aa.jpg",
@@ -123,6 +108,25 @@
         {
           "id": "4577917d-8ff8-491d-8820-d117515140c0",
           "hash": "f643e9a394202cb580f0d6f754eebdf97e6aff4752f54f9c93e3e601137c93a3"
+        }
+      ]
+    },
+    {
+      "id": "case-1",
+      "title": "Гигиеническая обработка ногтевых пластин",
+      "before": "assets/images/works/case-1-before.svg",
+      "after": "assets/images/works/case-1-after.svg",
+      "visible": true,
+      "revision": 3,
+      "createdAt": "2026-10-15T12:00:06Z",
+      "operations": [
+        {
+          "id": "618413b1-1980-4dce-acfb-40f915dade8d",
+          "hash": "4cc469ce8b4cd92519c10c5cab6d1f3b333344d5b228d5d2f736dd3770d807e9"
+        },
+        {
+          "id": "e5a9043b-c1df-46cb-bc9f-df10bb4dff33",
+          "hash": "95a2d172fb21486c3d51aafff1393715239b658c81a0e38a1bec6134bde2ab88"
         }
       ]
     }
