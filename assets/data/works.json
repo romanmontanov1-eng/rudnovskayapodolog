@@ -12,16 +12,6 @@
       "operations": []
     },
     {
-      "id": "case-4",
-      "title": "Уход за ногтями стопы",
-      "before": "assets/images/works/case-4-before.svg",
-      "after": "assets/images/works/case-4-after.svg",
-      "visible": true,
-      "createdAt": "2026-10-15T12:00:03Z",
-      "revision": 1,
-      "operations": []
-    },
-    {
       "id": "case-5",
       "title": "Обработка ногтевой пластины",
       "before": "assets/images/works/case-5-before.svg",
@@ -156,6 +146,21 @@
         {
           "id": "d3ee8f12-6dc6-4923-a2da-0812fc43b7c6",
           "hash": "7e1ad0a87f61342e6b2add96e05cc3909b7d34b8d2efd5275e12fcd60177077f"
+        }
+      ]
+    },
+    {
+      "id": "case-4",
+      "title": "Гигиеническая обработка ногтевых пластин",
+      "before": "assets/images/works/case-4-before.svg",
+      "after": "assets/images/works/case-4-after.svg",
+      "visible": true,
+      "revision": 2,
+      "createdAt": "2026-10-15T12:00:03Z",
+      "operations": [
+        {
+          "id": "f5d6188e-5d20-4ece-b5db-398f6063dd21",
+          "hash": "79dc81fd48cb8f9837f4a2e1c5ec06577971bab6936131ab3cf7af25042a7070"
         }
       ]
     }
