@@ -22,21 +22,6 @@
       "operations": []
     },
     {
-      "id": "a384cdd2-d573-47b9-976c-776056c61180",
-      "title": "Стопы",
-      "before": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/ea64e765cc212ac9c35f8404a9d7dcbd9d7fb83f3d47632d2d8e3ed5a9b74f0f.jpg",
-      "after": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/37ea28920d25fc1b1e0599f7d77f80c65e87a9b81c1ad6595565d57382a8932a.jpg",
-      "visible": true,
-      "revision": 1,
-      "createdAt": "2026-12-01T16:32:40.071Z",
-      "operations": [
-        {
-          "id": "64844f71-f9f0-4322-9e1a-4ed07b0ed3fa",
-          "hash": "386f8cbc8a26b95064eba4d258ebf1c3b163ef28973bf66a23160f0699cdd97d"
-        }
-      ]
-    },
-    {
       "id": "9e993b94-90c0-447e-8a95-70da0901596e",
       "title": "Гигиеническая обработка ногтевой пластины",
       "before": "assets/images/pairs/9e993b94-90c0-447e-8a95-70da0901596e/e1d3fb229656cac16e11c64c9f75d0a304ef6b340ce0c268b2262c1f7c926acc.jpg",
@@ -161,6 +146,25 @@
         {
           "id": "f5d6188e-5d20-4ece-b5db-398f6063dd21",
           "hash": "79dc81fd48cb8f9837f4a2e1c5ec06577971bab6936131ab3cf7af25042a7070"
+        }
+      ]
+    },
+    {
+      "id": "a384cdd2-d573-47b9-976c-776056c61180",
+      "title": "Гигиническая обработка стопы",
+      "before": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/ea64e765cc212ac9c35f8404a9d7dcbd9d7fb83f3d47632d2d8e3ed5a9b74f0f.jpg",
+      "after": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/37ea28920d25fc1b1e0599f7d77f80c65e87a9b81c1ad6595565d57382a8932a.jpg",
+      "visible": true,
+      "revision": 2,
+      "createdAt": "2026-12-01T16:32:40.071Z",
+      "operations": [
+        {
+          "id": "64844f71-f9f0-4322-9e1a-4ed07b0ed3fa",
+          "hash": "386f8cbc8a26b95064eba4d258ebf1c3b163ef28973bf66a23160f0699cdd97d"
+        },
+        {
+          "id": "56213e17-1ff6-4caf-a2c8-88ae762cb29b",
+          "hash": "d13fba474271cfbfc12daa39096a18030bd347494b7b1e336cecff60927910e5"
         }
       ]
     }
