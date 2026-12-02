@@ -151,11 +151,11 @@
     },
     {
       "id": "a384cdd2-d573-47b9-976c-776056c61180",
-      "title": "Гигиническая обработка стопы",
+      "title": "Работа с трещиной на стопе",
       "before": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/ea64e765cc212ac9c35f8404a9d7dcbd9d7fb83f3d47632d2d8e3ed5a9b74f0f.jpg",
       "after": "assets/images/pairs/a384cdd2-d573-47b9-976c-776056c61180/37ea28920d25fc1b1e0599f7d77f80c65e87a9b81c1ad6595565d57382a8932a.jpg",
       "visible": true,
-      "revision": 2,
+      "revision": 3,
       "createdAt": "2026-12-01T16:32:40.071Z",
       "operations": [
         {
@@ -165,6 +165,10 @@
         {
           "id": "56213e17-1ff6-4caf-a2c8-88ae762cb29b",
           "hash": "d13fba474271cfbfc12daa39096a18030bd347494b7b1e336cecff60927910e5"
+        },
+        {
+          "id": "26d5f5b7-fd11-4374-b47b-cc32c92452cd",
+          "hash": "01e143ada75fa06d2d1be371b61f12c73a718f0a40ae5c2a0898c3f2c479989b"
         }
       ]
     }
